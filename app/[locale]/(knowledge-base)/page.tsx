@@ -411,7 +411,7 @@ function AttentionCard({
   return (
     <section
       className={cn(
-        "border border-l-2 bg-card p-5 shadow-sm",
+        "border-l-2 bg-card p-5 shadow-none ring-1 ring-foreground/5",
         areaStyles[area].rail
       )}
     >

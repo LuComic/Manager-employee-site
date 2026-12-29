@@ -90,7 +90,12 @@ export function ThirdPartyAppsManager() {
   }
 
   function connectDeputy() {
-    window.location.assign("/api/integrations/deputy/connect")
+    // The OAuth endpoint sets a cookie and redirects the browser to Deputy.
+    const url = new URL(
+      "/api/integrations/deputy/connect",
+      window.location.origin
+    )
+    window.location.assign(url)
   }
 
   return (

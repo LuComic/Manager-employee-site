@@ -37,7 +37,6 @@ provided production or deployment URL.
 The Convex deployment also expects:
 
 - `CLERK_FRONTEND_API_URL` (the Clerk issuer already used by `convex/auth.config.ts`)
-- `CLERK_SECRET_KEY` (the same Clerk instance used by the frontend, for beta access and verified-email account linking)
 - `CLERK_WEBHOOK_SIGNING_SECRET` (the signing secret for the direct Convex webhook endpoint)
 - `HUB_CREDENTIALS_ENCRYPTION_KEY` (a 64-character hexadecimal AES-256 key used only by Convex)
 - `DEPUTY_CLIENT_ID`, `DEPUTY_CLIENT_SECRET`, and `DEPUTY_OAUTH_REDIRECT_URI` (the same Deputy OAuth application values used by Next.js, required for background token refresh)
@@ -110,8 +109,6 @@ https://<deployment-name>.convex.site/clerk-webhooks
 
 In Clerk Dashboard → Configure → Webhooks, subscribe to:
 
-- `user.created`
-- `user.updated`
 - `organizationInvitation.created`
 - `organizationInvitation.accepted`
 - `organizationInvitation.revoked`

@@ -23,10 +23,9 @@ export function AccountUserButton() {
           labelIcon={<Languages className="size-4" />}
           onClick={() => {
             // Reload the document so its language and theme bootstrap stay in sync.
-            const path = getPathname({ locale: nextLocale, href: pathname })
-            window.location.assign(
-              `${path}${window.location.search}${window.location.hash}`
-            )
+            const url = new URL(window.location.href)
+            url.pathname = getPathname({ locale: nextLocale, href: pathname })
+            window.location.assign(url)
           }}
         />
         <UserButton.Action label="signOut" />

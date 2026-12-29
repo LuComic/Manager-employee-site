@@ -1,11 +1,7 @@
 import { ClerkProvider } from "@clerk/nextjs"
 import type { Metadata } from "next"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
-import {
-  getMessages,
-  getTranslations,
-  setRequestLocale,
-} from "next-intl/server"
+import { getMessages, getTranslations } from "next-intl/server"
 import { notFound } from "next/navigation"
 import { Suspense } from "react"
 import { Geist_Mono, Noto_Sans } from "next/font/google"
@@ -13,7 +9,6 @@ import { Geist_Mono, Noto_Sans } from "next/font/google"
 import "../globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { ConvexClientProvider } from "@/components/providers/convex-client-provider"
-import { AccountAccessGate } from "@/components/providers/account-access-gate"
 import { OperationsProvider } from "@/components/providers/operations-provider"
 import { Toaster } from "@/components/ui/sonner"
 import { getPathname } from "@/i18n/navigation"
@@ -101,7 +96,6 @@ export default async function RootLayout({
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
 
-  setRequestLocale(locale)
   const messages = await getMessages()
 
   return (
@@ -128,9 +122,7 @@ export default async function RootLayout({
                 <Suspense
                   fallback={<div className="min-h-svh bg-background" />}
                 >
-                  <AccountAccessGate>
-                    <OperationsProvider>{children}</OperationsProvider>
-                  </AccountAccessGate>
+                  <OperationsProvider>{children}</OperationsProvider>
                 </Suspense>
                 <Toaster />
               </ThemeProvider>

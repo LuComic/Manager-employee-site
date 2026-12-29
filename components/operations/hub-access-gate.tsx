@@ -266,8 +266,8 @@ export function HubEntryScreen({
   }
 
   return (
-    <main className="min-h-svh bg-muted/40 p-4 sm:p-6">
-      <div className="mx-auto flex min-h-[calc(100svh-2rem)] max-w-5xl items-center sm:min-h-[calc(100svh-3rem)]">
+    <main className="flex min-h-svh flex-col bg-muted/40 px-4 pt-4 sm:px-6 sm:pt-6">
+      <div className="mx-auto flex w-full max-w-5xl flex-1 items-center">
         <div className="grid w-full overflow-hidden border bg-background shadow-sm lg:grid-cols-[1.05fr_0.95fr]">
           <section className="flex flex-col justify-between bg-primary p-6 text-primary-foreground sm:p-8">
             <div>

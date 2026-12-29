@@ -35,7 +35,7 @@ export function AnnouncementCard({
       <Card
         size="sm"
         className={cn(
-          "h-full border-l-2 shadow-none transition-colors group-hover:bg-amber-50/50 group-active:bg-amber-100/50 dark:group-hover:bg-amber-950/20",
+          "h-full border-l-2 shadow-none transition-colors group-hover:bg-muted/40 group-active:bg-muted/70",
           announcementPriorityRail(announcement.priority)
         )}
       >

@@ -7,8 +7,8 @@ const floatingSurfaceShadow =
 const cardShadow =
   "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1), 0 0 0 1px color-mix(in oklch, var(--foreground) 5%, transparent)"
 
-// Clerk gives built-in and custom account-menu rows separate descriptors.
-const userMenuItemStyle = {
+// Match the horizontal inset of Clerk's user and organization previews.
+const popoverRowStyle = {
   borderRadius: 0,
   boxShadow: "none",
   opacity: 1,
@@ -16,7 +16,7 @@ const userMenuItemStyle = {
   fontSize: "0.75rem",
   fontWeight: 500,
   minHeight: "2.5rem !important",
-  padding: "0.5rem 0.75rem",
+  padding: "0.75rem 1.25rem !important",
   // Clerk shadows --accent on buttons; use the matching app muted token.
   // Keyboard focus uses the same highlight as hover.
   "&:hover, &:focus-visible": {
@@ -348,28 +348,16 @@ export const clerkAppearance = {
         color: "var(--muted-foreground)",
         fontSize: "0.75rem",
       },
-      organizationSwitcherPopoverActionButton: {
-        borderRadius: 0,
-        color: "var(--popover-foreground)",
-        flex: "0 0 2.5rem !important",
-        fontSize: "0.75rem",
-        fontWeight: 500,
-        height: "2.5rem !important",
-        maxHeight: "2.5rem !important",
-        minHeight: "2.5rem !important",
-        padding: "0.5rem 0.75rem",
-        "&:hover": {
-          backgroundColor: "var(--muted)",
-          color: "var(--foreground)",
-        },
-      },
-      organizationSwitcherPreviewButton: {
-        borderRadius: 0,
-        fontSize: "0.75rem",
-        padding: "0.5rem 0.75rem !important",
-        "&:hover": {
-          backgroundColor: "var(--muted)",
-        },
+      organizationSwitcherPreviewButton: popoverRowStyle,
+      organizationSwitcherPopoverActionButton__createOrganization:
+        popoverRowStyle,
+      organizationSwitcherPopoverActionButton__manageOrganization: {
+        ...popoverRowStyle,
+        border: "1px solid var(--border) !important",
+        flex: "none",
+        height: "auto",
+        minHeight: "2rem !important",
+        padding: "0.375rem 0.625rem !important",
       },
     },
   },
@@ -397,8 +385,12 @@ export const clerkAppearance = {
         height: "1.625rem",
         width: "1.625rem",
       },
-      userButtonPopoverActionButton: userMenuItemStyle,
-      userButtonPopoverCustomItemButton: userMenuItemStyle,
+      userButtonPopoverActionButton: popoverRowStyle,
+      userButtonPopoverCustomItemButton: popoverRowStyle,
+      userButtonPopoverFooter: {
+        // The multi-session Sign out all group adds its own inset.
+        '& > [role="group"]': { paddingInline: 0 },
+      },
     },
   },
 } satisfies Appearance
