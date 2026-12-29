@@ -288,6 +288,27 @@ input[type="search"]::-webkit-search-cancel-button {
   @apply font-medium text-primary underline underline-offset-4;
 }
 
+@keyframes announcement-topbar-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.announcement-topbar-progress {
+  transform-origin: left;
+  animation: announcement-topbar-progress 8s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .announcement-topbar-progress {
+    animation: none;
+    transform: scaleX(0);
+  }
+}
+
 @media print {
   aside,
   header,

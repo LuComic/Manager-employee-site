@@ -14,6 +14,7 @@ import {
   formatTime,
   getAnnouncementDaysUntilDue,
   getFeaturedAnnouncement,
+  getFeaturedAnnouncements,
   getAnnouncementState,
   normalizeReadingTime,
   PRIVATE_EVENT_FILTER,
@@ -194,6 +195,32 @@ describe("Europe/Tallinn dates", () => {
     )
 
     expect(featured?.id).toBe("urgent-sooner")
+    expect(
+      getFeaturedAnnouncements(
+        [
+          { ...baseAnnouncement, id: "normal" },
+          {
+            ...baseAnnouncement,
+            id: "urgent-later",
+            priority: "Urgent",
+            expiresAt: "2026-08-25",
+          },
+          {
+            ...baseAnnouncement,
+            id: "urgent-sooner",
+            priority: "Urgent",
+            expiresAt: "2026-08-21",
+          },
+          {
+            ...baseAnnouncement,
+            id: "expired",
+            priority: "Urgent",
+            expiresAt: "2026-08-17",
+          },
+        ],
+        new Date("2026-08-18T12:00:00+03:00")
+      ).map((item) => item.id)
+    ).toEqual(["urgent-sooner", "urgent-later", "normal"])
     expect(
       getFeaturedAnnouncement(
         [

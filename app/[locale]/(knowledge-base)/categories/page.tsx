@@ -20,7 +20,7 @@ export default function CategoriesPage() {
       />
 
       {guideCategories.length ? (
-        <div className="grid gap-px overflow-hidden border bg-border sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {guideCategories.map((category) => (
             <CategoryCard
               key={category.id}

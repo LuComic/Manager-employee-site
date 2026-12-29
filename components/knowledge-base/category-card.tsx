@@ -20,7 +20,7 @@ export function CategoryCard({
   return (
     <Link
       href={`/categories/${category.id}`}
-      className={`group flex items-start gap-4 border-l-2 bg-background p-4 transition-colors ${areaStyles.guides.rail} hover:bg-violet-50/70 active:bg-violet-100/70 dark:hover:bg-violet-950/30`}
+      className={`group flex items-start gap-4 border-l-2 bg-card p-4 ring-1 ring-foreground/5 transition-colors ${areaStyles.guides.rail} hover:bg-muted/40 active:bg-muted/70`}
     >
       <span
         className={`flex size-10 shrink-0 items-center justify-center ${areaStyles.guides.tile}`}

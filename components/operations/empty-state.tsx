@@ -26,8 +26,8 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex min-h-40 flex-col items-center justify-center border border-l-2 bg-background p-6 text-center",
-        area ? areaStyles[area].rail : "border-l-border"
+        "flex min-h-40 flex-col items-center justify-center bg-card p-6 text-center ring-1 ring-foreground/5",
+        area && ["border-l-2", areaStyles[area].rail]
       )}
     >
       {area ? (

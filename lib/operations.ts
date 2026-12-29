@@ -273,7 +273,7 @@ const announcementPriorityRank = {
   Urgent: 2,
 } satisfies Record<AnnouncementPriority, number>
 
-export function getFeaturedAnnouncement(
+export function getFeaturedAnnouncements(
   announcements: Announcement[],
   now = new Date(),
   timeZone = HUB_TIME_ZONE
@@ -290,7 +290,15 @@ export function getFeaturedAnnouncement(
         a.expiresAt.localeCompare(b.expiresAt) ||
         b.publishedAt.localeCompare(a.publishedAt) ||
         a.id.localeCompare(b.id)
-    )[0]
+    )
+}
+
+export function getFeaturedAnnouncement(
+  announcements: Announcement[],
+  now = new Date(),
+  timeZone = HUB_TIME_ZONE
+) {
+  return getFeaturedAnnouncements(announcements, now, timeZone)[0]
 }
 
 export function getAnnouncementDaysUntilDue(

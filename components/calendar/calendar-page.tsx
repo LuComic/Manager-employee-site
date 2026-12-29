@@ -534,8 +534,7 @@ export function CalendarPage() {
               key={event.id}
               href={`/calendar/${event.id}`}
               className={cn(
-                "group flex flex-col gap-4 border p-4 outline-none focus-visible:ring-2 focus-visible:ring-ring/30 sm:flex-row sm:items-center",
-                "border-l-2 bg-background",
+                "group flex flex-col gap-4 border-l-2 bg-card p-4 ring-1 ring-foreground/5 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/30 sm:flex-row sm:items-center",
                 eventColorStyle(event.category).rail,
                 eventColorStyle(event.category).hover
               )}

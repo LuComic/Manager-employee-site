@@ -53,7 +53,7 @@ export function DocumentCard({ document }: { document: WorkspaceDocument }) {
   return (
     <Link
       href={`/documents/${document.id}`}
-      className="group block h-full max-w-full min-w-0 overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-ring/30"
+      className="group block h-full max-w-full min-w-0 outline-none focus-visible:ring-2 focus-visible:ring-ring/30"
     >
       <Card
         size="sm"
