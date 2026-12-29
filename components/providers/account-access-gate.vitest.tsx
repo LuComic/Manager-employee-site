@@ -85,17 +85,21 @@ beforeEach(() => {
 })
 afterEach(() => {
   cleanup()
+  vi.useRealTimers()
   vi.restoreAllMocks()
 })
 
 describe("account connection recovery", () => {
   test("pending and failed connections preserve a usable page and its state", async () => {
+    vi.useFakeTimers()
     const request = deferred()
     mocks.connect.mockReturnValue(request.promise)
     render(<Page />)
-    expect(
-      (await screen.findByText("connectingYourWorkplace")).textContent
-    ).toBe("connectingYourWorkplace")
+    expect(screen.queryByText("connectingYourWorkplace")).toBeNull()
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(2_000)
+    })
+    expect(screen.getByText("connectingYourWorkplace")).toBeDefined()
     fireEvent.click(screen.getByText("Workplace content 0"))
     await act(async () =>
       request.reject(

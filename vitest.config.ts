@@ -7,6 +7,12 @@ export default defineConfig({
   },
   test: {
     environment: "edge-runtime",
+    // Keep Vitest's Edge VM from reading Node's file-backed localStorage.
+    execArgv: process.allowedNodeEnvironmentFlags.has(
+      "--no-experimental-webstorage"
+    )
+      ? ["--no-experimental-webstorage"]
+      : [],
     include: ["convex/**/*.vitest.ts", "components/**/*.vitest.tsx"],
     env: {
       CLERK_WEBHOOK_SIGNING_SECRET:

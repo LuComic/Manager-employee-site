@@ -110,7 +110,7 @@ function TradeEditorForm({
   const [error, setError] = useState("")
   const selectedShift = shifts.find((shift) => shift.eventId === eventId)
 
-  async function submit(event: React.FormEvent) {
+  async function submit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!hub || !eventId) return setError(t("chooseShiftToTrade"))
     if (!reason.trim()) return setError(t("tradeReasonRequired"))
