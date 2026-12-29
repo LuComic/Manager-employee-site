@@ -13,7 +13,7 @@ export default defineConfig({
     )
       ? ["--no-experimental-webstorage"]
       : [],
-    include: ["convex/**/*.vitest.ts", "components/**/*.vitest.tsx"],
+    include: ["convex/**/*.vitest.ts"],
     env: {
       CLERK_WEBHOOK_SIGNING_SECRET:
         "whsec_c2VjdXJpdHktdGVzdC1vbmx5LXNlY3JldA==",

@@ -1178,10 +1178,6 @@
     "documentDescriptionRequired": "Sisesta dokumendi kirjeldus",
     "documentDescriptionTooLong": "Dokumendi kirjeldus võib olla kuni 500 tähemärki",
     "documentSlugRequired": "Dokument vajab püsivat URL-i tunnust",
-    "documentSlugTooLong": "Dokumendi URL-i tunnus võib olla kuni 100 tähemärki",
-    "betaCreatorApprovalRequired": "Beetaperioodil saavad töökohti luua ja hallata ainult heakskiidetud kontod. Oma määratud töökohale pääsed endiselt ligi.",
-    "couldNotConnectAccount": "Töökoha konto ühendamine ebaõnnestus. Saad jätkata praeguse ligipääsu kasutamist või proovida uuesti.",
-    "tryAgain": "Proovi uuesti",
-    "connectingYourWorkplace": "Sinu töökoha ühendamine"
+    "documentSlugTooLong": "Dokumendi URL-i tunnus võib olla kuni 100 tähemärki"
   }
 }
